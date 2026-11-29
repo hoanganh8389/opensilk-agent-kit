@@ -1,0 +1,111 @@
+{
+  "schema": "opensilk_registry@2",
+  "kit": { "id": "opensilk-agent-kit", "title": "OpenSilk Agent Kit — build any business app on the OpenSilk core" },
+  "note": "Only what is listed here is verified. Status values come from each source's own docs at the pinned commit; re-read them in the vendored copy before relying on a capability.",
+  "node": ">=22.12",
+  "sources": {
+    "open-silk": {
+      "role": "core",
+      "repo": "https://github.com/hoanganh8389/open-silk.git",
+      "ref": "v0.7.0",
+      "commit": "c99c03dae647193b15b0895eb14a1960697d24a2",
+      "license": "GPL-2.0-or-later",
+      "readFirst": ["AGENTS.md", "README.md", "docs/FOUNDATION.md", "docs/ARCHITECTURE.md"],
+      "packages": {
+        "@bizcity/contracts": {
+          "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.7.0/bizcity-contracts-0.7.0.tgz",
+          "sha256": "66768b6a9c1eaf32cc8b517c7a690bbd8b07a9c06ce1590da834289ef8b015c2"
+        },
+        "@bizcity/platform": {
+          "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.7.0/bizcity-platform-0.7.0.tgz",
+          "sha256": "3fce0089630c870d7e29c9f3fb4158118980a152381b1d8ec8fb76b5c2eeba79"
+        },
+        "@bizcity/module-sdk": {
+          "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.7.0/bizcity-module-sdk-0.7.0.tgz",
+          "sha256": "eebdb851ece9f5b8df7f261a48d5f48b84e54c51b61d2d7cbd2a97367092b893"
+        },
+        "@bizcity/web-shell": {
+          "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.7.0/bizcity-web-shell-0.7.0.tgz",
+          "sha256": "6e4321a214b469d82195e18bce015df619c58a5d0fc77ef2f407c84776345775"
+        }
+      }
+    }
+  },
+  "capabilities": {
+    "module": {
+      "source": "open-silk",
+      "title": "Declarative business module (manifest, dependencies, lifecycle)",
+      "status": "partial",
+      "packages": ["@bizcity/module-sdk"],
+      "read": ["packages/module-sdk/src/index.ts", "packages/module-sdk/src/manifest.ts", "packages/module-sdk/src/vong-doi.ts"],
+      "limits": "A business module imports only @bizcity/module-sdk; it does not import @bizcity/platform internals or touch the database directly."
+    },
+    "actions-api": {
+      "source": "open-silk",
+      "title": "Actions, REST and list queries (defineAction / defineListAction)",
+      "status": "available",
+      "packages": ["@bizcity/platform", "@bizcity/contracts"],
+      "read": ["packages/platform/src/core/actions.ts", "packages/platform/src/core/list-query.ts", "packages/platform/README.md"]
+    },
+    "authz": {
+      "source": "open-silk",
+      "title": "Roles, permissions and scopes",
+      "status": "partial",
+      "packages": ["@bizcity/platform"],
+      "read": ["packages/platform/src/core/authz/index.ts", "packages/platform/src/core/authz/types.ts"]
+    },
+    "master-data": {
+      "source": "open-silk",
+      "title": "Immutable identities (item_id ULID), versioned codes, smallest-unit quantities",
+      "status": "partial",
+      "packages": ["@bizcity/contracts", "@bizcity/platform"],
+      "read": ["docs/adr/ADR-0001-ranh-gioi-master-data.md", "docs/adr/ADR-0002-ba-lop-danh-muc.md"],
+      "limits": "The core holds the identity contract and invariants, not catalog tables. Catalog data is owned by one app; other apps keep a projection keyed by item_id."
+    },
+    "documents": {
+      "source": "open-silk",
+      "title": "Business documents: versions, links, activities, lifecycle",
+      "status": "partial",
+      "packages": ["@bizcity/platform"],
+      "read": ["packages/platform/src/core/documents.ts", "packages/platform/src/core/document-spine.ts"],
+      "limits": "The core owns document infrastructure; the app owns its document types and business rules."
+    },
+    "sync": {
+      "source": "open-silk",
+      "title": "Outbox, changefeeds, data authority between apps",
+      "status": "partial",
+      "packages": ["@bizcity/platform"],
+      "read": ["packages/platform/src/core/events.ts", "docs/FOUNDATION.md"],
+      "limits": "Outbox exists; inbox / feed and authority transfer are not implemented yet."
+    },
+    "web-shell": {
+      "source": "open-silk",
+      "title": "React shell: list screens, menus, setup steps",
+      "status": "partial",
+      "packages": ["@bizcity/web-shell"],
+      "read": ["docs/adr/ADR-0005-web-shell-react.md"]
+    },
+    "cache": {
+      "source": "open-silk",
+      "title": "Scoped cache with consistent invalidation",
+      "status": "planned",
+      "packages": [],
+      "read": ["docs/adr/ADR-0007-cache-chung.md"]
+    }
+  },
+  "outOfScope": {
+    "note": "The core contains no business logic. These are custom work in the user's app (or a business kit: opensilk-crm-kit, opensilk-accounting-kit, opensilk-erp-kit), built on the capabilities above.",
+    "domains": ["ledger / accounting posting", "inventory and stock valuation", "costing", "receivables and payables", "CRM pipeline", "POS checkout", "payroll / HRM", "manufacturing / MRP"]
+  },
+  "needs": {
+    "crm": ["module", "actions-api", "authz", "master-data", "documents", "web-shell"],
+    "pos": ["module", "actions-api", "authz", "master-data", "documents", "sync"],
+    "retail": ["module", "actions-api", "authz", "master-data", "documents", "sync", "web-shell"],
+    "inventory": ["module", "actions-api", "master-data", "documents"],
+    "procurement": ["module", "actions-api", "authz", "master-data", "documents"],
+    "accounting-integration": ["module", "actions-api", "documents", "sync"],
+    "hrm": ["module", "actions-api", "authz", "documents", "web-shell"],
+    "manufacturing": ["module", "actions-api", "master-data", "documents"],
+    "internal-tool": ["module", "actions-api", "authz", "web-shell", "cache"]
+  }
+}

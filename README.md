@@ -55,6 +55,32 @@ Propose a minimal integration plan and ask for approval before changes.
 Do not invent packages, APIs or commands. Verify the integration with tests.
 ```
 
+### How the agent uses the core
+
+The kit pins one verified core in [`opensilk.json`](opensilk.json): [open-silk](https://github.com/hoanganh8389/open-silk) `v0.7.0` (commit, license, release tarballs with sha256), plus a map from business needs to core capabilities with honest status (`available`, `partial`, `planned`) and the domains the core deliberately leaves to your app.
+
+```bash
+git clone https://github.com/hoanganh8389/opensilk-agent-kit.git
+cd opensilk-agent-kit
+node tools/opensilk.mjs install-skill --project ../my-app                 # once: your agent in my-app now finds the skill
+node tools/opensilk.mjs plan   --project ../my-app --need crm,inventory   # read-only: reuse vs custom work vs blockers
+node tools/opensilk.mjs fetch  --project ../my-app --dry-run              # then without --dry-run: vendor the pinned core read-only
+node tools/opensilk.mjs deps   --need crm,inventory                       # pinned @bizcity/* tarball URLs for package.json
+node tools/opensilk.mjs verify --project ../my-app                        # commit, no local edits, pinned deps, Node version
+```
+
+The agent reads only the files the plan lists from the vendored core, builds your business logic as a module on `@bizcity/module-sdk`, and asks for approval before every write, install or migration. Requires Node ≥ 22.12 and git.
+
+### Business kits
+
+Same tool, same rules, with the business layer already pinned:
+
+| Kit | Builds on | For |
+| --- | --- | --- |
+| [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit) | open-silk + [open-cake](https://github.com/hoanganh8389/open-cake) | contacts, omnichannel inbox, customer care |
+| [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit) | open-silk + [open-ketoan](https://github.com/hoanganh8389/open-ketoan) | accounting software, POS / shop / CRM posting to a ledger |
+| [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit) | open-silk + open-ketoan + open-cake | sales, purchasing, inventory, accounting, customers in one system |
+
 ### Planned one-command experience
 
 ```bash
@@ -63,7 +89,7 @@ npx create-opensilk@latest my-business
 npx opensilk init --existing
 ```
 
-The future initializer should support machine-readable plans, dry runs, pinned versions, idempotent initialization and verification. Until a verified core URL and CLI release are configured, use the planning skill only.
+The future initializer will wrap the commands above as a published CLI.
 
 ## Less AI waste, more business value
 
@@ -74,10 +100,12 @@ We will publish reproducible benchmarks comparing equivalent applications built 
 ## Roadmap
 
 - [x] Initial README and agent planning skill
-- [ ] Link verified OpenSilk core repository and contracts
-- [ ] Build and publish deterministic CLI / initializer
+- [x] Link verified OpenSilk core repository and contracts (pinned registry)
+- [x] Deterministic local helper: plan, fetch, deps, verify
+- [ ] Publish the CLI / initializer
 - [ ] Add reusable agent skills for master data, documents and sync
 - [ ] Publish MCP tools and agent integrations
+- [x] Business kits for CRM, accounting and ERP (pinned sources, same tool)
 - [ ] Provide tested retail, CRM and inventory starter templates
 - [ ] Publish reproducible token and development-effort benchmarks
 - [ ] Distribute through supported agent marketplaces and skill registries
@@ -88,7 +116,9 @@ Build reusable capabilities, contribute business-domain examples, improve contra
 
 ## License
 
-License selection is pending maintainer approval. No open-source license grant is implied by this draft; add an approved LICENSE before public release.
+This kit (docs, skills, tools) is released under the [MIT License](LICENSE).
+
+The sources it pins have their own licenses: open-silk is GPL-2.0-or-later. An application that bundles or links the `@bizcity/*` packages must comply with the GPL; check each source's LICENSE at the pinned commit (`verify` confirms it is present).
 
 ---
 

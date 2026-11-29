@@ -1,0 +1,17 @@
+{
+  "name": "opensilk-agent-kit",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Agent skills, a pinned core registry and a deterministic helper so coding agents build business apps on OpenSilk (open-core).",
+  "type": "module",
+  "bin": {
+    "opensilk": "./tools/opensilk.mjs"
+  },
+  "scripts": {
+    "test": "node --test tools/opensilk.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}
