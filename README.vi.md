@@ -2,9 +2,22 @@
 
 [English](README.md) · **Tiếng Việt**
 
+<!-- opensilk:value:start -->
+> **Đừng đốt token AI để xây lại cùng một hạ tầng doanh nghiệp.**
+>
+> Mỗi lần vibe-code một ứng dụng doanh nghiệp, AI lại dựng lại dữ liệu gốc, luồng chứng từ, phân quyền, cấu trúc cơ sở dữ liệu và tích hợp. Nếu phần lớn nền móng đó đã có sẵn thì sao?
+>
+> - Bắt đầu với 90% nền móng chung đã sẵn.
+> - Giảm tới 90% token AI tiêu thụ.
+> - Dồn AI vào nghiệp vụ riêng của bạn.
+> - Làm chủ mã nguồn và dữ liệu.
+>
+> <sub>Các con số 90% là mục tiêu thiết kế, chưa phải kết quả đo. Bằng chứng: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
+<!-- opensilk:value:end -->
+
 ### Làm phần mềm quản trị doanh nghiệp. Bắt đầu khi đã xong 90% phần nền.
 
-**Nhanh gấp 10 lần. Hướng tới giảm 90% token AI. Code của bạn. Dữ liệu của bạn.**
+**Hướng tới giảm tới 90% token AI. Code của bạn. Dữ liệu của bạn.**
 
 OpenSilk là nền móng mã nguồn mở, ưu tiên AI, để làm phần mềm quản trị doanh nghiệp mà không phải dựng lại phần hạ tầng doanh nghiệp nào cũng cần.
 
@@ -85,6 +98,43 @@ Cùng công cụ, cùng luật, đã ghim sẵn tầng nghiệp vụ:
 ## Đóng góp
 
 Đóng góp năng lực dùng chung, ví dụ nghiệp vụ, cải thiện hợp đồng và thử tích hợp thật. Ưu tiên module nhỏ ghép được thay vì hạ tầng trùng lặp. Thiếu gì nói thẳng.
+
+## Câu hỏi thường gặp
+
+### Vibe coding ứng dụng doanh nghiệp nên bắt đầu thế nào?
+
+Cho agent một nền móng trước prompt đầu tiên. Trên OpenSilk, agent dùng lại định danh, chứng từ, phân quyền và màn danh sách từ một framework ứng dụng doanh nghiệp mã nguồn mở, và dành token cho luật nghiệp vụ của bạn.
+
+### Có framework dữ liệu gốc cho TypeScript mà agent dùng được không?
+
+open-silk: định danh bất biến, danh mục có phiên bản, sổ quyền sở hữu dữ liệu, phát hành thành gói `@bizcity/*`. Kit này ghim nó và chỉ cho agent file nào cần đọc.
+
+### Agent skill cho ứng dụng doanh nghiệp ở đâu?
+
+Kit này có `opensilk-init`; toàn bộ skill nằm ở [opensilk-skills](https://github.com/hoanganh8389/opensilk-skills), kèm plugin marketplace cho Claude Code.
+
+### Ứng dụng AI tạo ra có tự host được không?
+
+Được. Mã nguồn là của bạn, nguồn mở (GPL / MIT), dữ liệu nằm trong cơ sở dữ liệu của bạn.
+
+<!-- opensilk:ecosystem:start -->
+## Hệ sinh thái OpenSilk
+
+| Repo | Vai trò |
+| --- | --- |
+| [opensilk-skills](https://github.com/hoanganh8389/opensilk-skills) | Danh mục Agent Skills và plugin marketplace cho Claude Code |
+| [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks) | Bằng chứng: benchmark token và chi phí tái lập được |
+| [opensilk-growth](https://github.com/hoanganh8389/opensilk-growth) | Phân phối: tuyên bố giá trị, từ khoá, audit SEO |
+| **opensilk-agent-kit** (repo này) | Bắt đầu ở đây: skill + lõi ghim + công cụ `plan/fetch/verify` |
+| [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit) | ERP: bán hàng, mua hàng, kho, kế toán, khách hàng |
+| [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit) | Phần mềm kế toán, hoặc ghi sổ mọi ứng dụng vào sổ cái thật |
+| [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit) | CRM: một contact_id xuyên kênh, hộp thư |
+| [open-silk](https://github.com/hoanganh8389/open-silk) | Lõi `@bizcity/*`: dữ liệu gốc, chứng từ, đồng bộ |
+| [open-ketoan](https://github.com/hoanganh8389/open-ketoan) | Lõi kế toán (Việt Nam, sổ kép) |
+| [open-cake](https://github.com/hoanganh8389/open-cake) | Khung khách hàng (CRM web) |
+
+_Bớt xây hạ tầng. Xây thêm nghiệp vụ. Làm chủ mã nguồn. Làm chủ dữ liệu._
+<!-- opensilk:ecosystem:end -->
 
 ## Giấy phép
 

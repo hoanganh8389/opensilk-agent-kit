@@ -2,9 +2,22 @@
 
 **English** · [Tiếng Việt](README.vi.md)
 
+<!-- opensilk:value:start -->
+> **Stop wasting AI tokens rebuilding the same business infrastructure.**
+>
+> Every time we vibe-code a business application, AI tends to rebuild master data, document workflows, permissions, database structures and integrations. What if most of that foundation was already available?
+>
+> - Start with 90% of the common foundation ready.
+> - Reduce AI token consumption by up to 90%.
+> - Focus AI on your unique business logic.
+> - Own your code and your data.
+>
+> <sub>The 90% figures are design targets, not measured results. Actual results depend on scope and implementation. Proof: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
+<!-- opensilk:value:end -->
+
 ### Build business apps. Start 90% done.
 
-**Build 10× faster. Aim to use 90% fewer AI tokens. Own your code. Own your data.**
+**Aim to use up to 90% fewer AI tokens. Own your code. Own your data.**
 
 OpenSilk is an open-source, AI-first foundation for building business applications without reinventing the infrastructure every business needs.
 
@@ -115,6 +128,43 @@ We will publish reproducible benchmarks comparing equivalent applications built 
 ## Contribute
 
 Build reusable capabilities, contribute business-domain examples, improve contracts and test real integrations. Prefer small, composable modules over duplicated infrastructure. Report unsupported features openly.
+
+## FAQ
+
+### What is the best way to start vibe coding business applications?
+
+Give the agent a foundation before the first prompt. Vibe coding business applications on OpenSilk means the agent reuses identities, documents, permissions and list screens from an open source business application framework, and spends its tokens on your rules.
+
+### Is there a master data framework for TypeScript that agents can use?
+
+open-silk is a master data framework for TypeScript: immutable identities, versioned catalogs and an authority registry, published as `@bizcity/*` packages. This kit pins it and tells the agent which files to read.
+
+### Where are the agent skills for business applications?
+
+This kit ships `opensilk-init`; all agent skills for business applications are collected in [opensilk-skills](https://github.com/hoanganh8389/opensilk-skills), also as a Claude Code plugin marketplace.
+
+### Can I keep self-hosted AI-generated business apps?
+
+Yes. Self-hosted AI-generated business apps are the point: the code is yours, the sources are open (GPL / MIT), and the data stays in your database.
+
+<!-- opensilk:ecosystem:start -->
+## OpenSilk ecosystem
+
+| Repo | Role |
+| --- | --- |
+| [opensilk-skills](https://github.com/hoanganh8389/opensilk-skills) | Agent Skills catalog and Claude Code plugin marketplace |
+| [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks) | Proof: reproducible token and cost benchmarks |
+| [opensilk-growth](https://github.com/hoanganh8389/opensilk-growth) | Distribution: value statement, keywords, SEO audit |
+| **opensilk-agent-kit** (this repo) | Start here: skills + pinned core + `plan/fetch/verify` tool |
+| [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit) | ERP: sales, purchasing, inventory, accounting, customers |
+| [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit) | Accounting software, or post any app to a real ledger |
+| [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit) | CRM: one contact_id across channels, inbox |
+| [open-silk](https://github.com/hoanganh8389/open-silk) | Core runtime `@bizcity/*`: master data, documents, sync |
+| [open-ketoan](https://github.com/hoanganh8389/open-ketoan) | Accounting engine (Vietnam, double-entry ledger) |
+| [open-cake](https://github.com/hoanganh8389/open-cake) | Customer framework (web CRM) |
+
+_Build less infrastructure. Build more business. Own your code. Own your data._
+<!-- opensilk:ecosystem:end -->
 
 ## License
 
