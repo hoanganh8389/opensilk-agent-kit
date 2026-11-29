@@ -1,5 +1,7 @@
 # OpenSilk
 
+**English** · [Tiếng Việt](README.vi.md)
+
 ### Build business apps. Start 90% done.
 
 **Build 10× faster. Aim to use 90% fewer AI tokens. Own your code. Own your data.**
