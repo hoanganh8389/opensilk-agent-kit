@@ -7,23 +7,22 @@
 >
 > Mỗi lần vibe-code một ứng dụng doanh nghiệp, AI lại dựng lại dữ liệu gốc, luồng chứng từ, phân quyền, cấu trúc cơ sở dữ liệu và tích hợp. Nếu phần lớn nền móng đó đã có sẵn thì sao?
 >
-> - Bắt đầu với 90% nền móng chung đã sẵn.
-> - Giảm tới 90% token AI tiêu thụ.
+> - Viết phần mềm doanh nghiệp với 90% công việc đã hoàn tất, chỉ cần bổ sung thêm tài liệu nghiệp vụ.
 > - Dồn AI vào nghiệp vụ riêng của bạn.
 > - Làm chủ mã nguồn và dữ liệu.
 >
-> <sub>Các con số 90% là mục tiêu thiết kế, chưa phải kết quả đo. Bằng chứng: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
+> <sub>Con số 90% là mục tiêu thiết kế, chưa phải kết quả đo. Bằng chứng: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
 <!-- opensilk:value:end -->
 
-### Làm phần mềm quản trị doanh nghiệp. Bắt đầu khi đã xong 90% phần nền.
+### Viết phần mềm doanh nghiệp với 90% công việc đã hoàn tất, chỉ cần bổ sung thêm tài liệu nghiệp vụ.
 
-**Hướng tới giảm tới 90% token AI. Code của bạn. Dữ liệu của bạn.**
+**Code của bạn. Dữ liệu của bạn.**
 
 OpenSilk là nền móng mã nguồn mở, ưu tiên AI, để làm phần mềm quản trị doanh nghiệp mà không phải dựng lại phần hạ tầng doanh nghiệp nào cũng cần.
 
 Đừng bắt AI viết lại danh mục, chứng từ, định danh, đồng bộ và luật nghiệp vụ chung ở mỗi dự án. Dùng chung một nền, để AI tập trung vào cái riêng của doanh nghiệp bạn.
 
-> **Mục tiêu thiết kế, chưa phải số đo.** Chúng tôi hướng tới việc 90% phần nền chung đã có sẵn trước khi bắt đầu phát triển riêng, và giảm tới 90% token AI so với cách làm từ đầu trong quy trình tương đương. Kết quả thật tuỳ phạm vi và cách làm. Chúng tôi sẽ công bố benchmark có thể chạy lại.
+> **Mục tiêu thiết kế, chưa phải số đo.** Chúng tôi hướng tới việc 90% công việc của một ứng dụng doanh nghiệp đã hoàn tất trước khi bắt đầu phát triển riêng; bạn bổ sung tài liệu nghiệp vụ và các quy tắc của riêng mình. Kết quả thật tuỳ phạm vi và cách làm. Chúng tôi sẽ công bố benchmark có thể chạy lại.
 
 ## Vì sao cần OpenSilk?
 
