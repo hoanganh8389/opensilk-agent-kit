@@ -7,23 +7,22 @@
 >
 > Every time we vibe-code a business application, AI tends to rebuild master data, document workflows, permissions, database structures and integrations. What if most of that foundation was already available?
 >
-> - Start with 90% of the common foundation ready.
-> - Reduce AI token consumption by up to 90%.
+> - Build business software with 90% of the work already done. Just add your business document.
 > - Focus AI on your unique business logic.
 > - Own your code and your data.
 >
-> <sub>The 90% figures are design targets, not measured results. Actual results depend on scope and implementation. Proof: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
+> <sub>The 90% figure is a design target, not a measured result. Actual results depend on scope and implementation. Proof: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
 <!-- opensilk:value:end -->
 
-### Build business apps. Start 90% done.
+### Build business software with 90% of the work already done. Just add your business document.
 
-**Aim to use up to 90% fewer AI tokens. Own your code. Own your data.**
+**Own your code. Own your data.**
 
 OpenSilk is an open-source, AI-first foundation for building business applications without reinventing the infrastructure every business needs.
 
 Stop asking AI to rebuild the same database models, business documents, identities, synchronization and shared business rules in every project. Start with a common foundation and focus your AI on what makes your business unique.
 
-> Our design target: have 90% of common business application foundations ready before custom development begins, and reduce AI token consumption by up to 90% in comparable development workflows. These are goals, not measured performance claims. Actual results depend on scope and implementation.
+> Our design target: 90% of the work of a business application is already done before custom development begins; you add the business document and the rules that are yours. This is a goal, not a measured performance claim. Actual results depend on scope and implementation.
 
 ## Why OpenSilk?
 
