@@ -10,111 +10,47 @@
 > - Bắt đầu với 90% đã hoàn tất. Xây dựng với Dual Trust.
 > - AI không cần xây lại nền móng. Con người không cần trở thành chuyên gia kỹ thuật. Cả hai tập trung vào nghiệp vụ.
 > - Làm chủ mã nguồn và dữ liệu.
->
-> <sub>Con số 90% là mục tiêu thiết kế, chưa phải kết quả đo. Bằng chứng: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
 <!-- opensilk:value:end -->
 
+<!-- [2026-12-08 12:00 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 1: mở đầu nói với anh em dev, không chú thích cạnh khẩu hiệu -->
 ### Bắt đầu với 90% đã hoàn tất, chỉ cần bổ sung thêm tài liệu nghiệp vụ.
 
 **Code của bạn. Dữ liệu của bạn.**
 
 OpenSilk là nền móng mã nguồn mở, ưu tiên AI, để làm phần mềm quản trị doanh nghiệp mà không phải dựng lại phần hạ tầng doanh nghiệp nào cũng cần.
 
-Đừng bắt AI viết lại danh mục, chứng từ, định danh, đồng bộ và luật nghiệp vụ chung ở mỗi dự án. Dùng chung một nền, để AI tập trung vào cái riêng của doanh nghiệp bạn.
+Anh em dev giờ nhờ AI viết một app bán hàng, quản lý kho hay CRM chỉ trong một buổi chiều. Kit này đưa cho agent của anh em (Claude Code, Cursor, Codex, Gemini CLI) một bản đồ lõi OpenSilk đã ghim và đã kiểm, để nó dùng lại định danh, chứng từ, phân quyền, màn danh sách thay vì viết lại từ đầu. Anh em vẫn chủ động: agent lập kế hoạch trước và hỏi trước mỗi lần ghi, cài hay migrate. Tiết kiệm thời gian, tiết kiệm token vì agent chỉ đọc đúng mấy file kế hoạch liệt kê, và đóng gói app nhanh trên mã và dữ liệu của chính mình.
 
-> **Mục tiêu thiết kế, chưa phải số đo.** Chúng tôi hướng tới việc 90% công việc của một ứng dụng doanh nghiệp đã hoàn tất trước khi bắt đầu phát triển riêng; bạn bổ sung tài liệu nghiệp vụ và các quy tắc của riêng mình. Kết quả thật tuỳ phạm vi và cách làm. Chúng tôi sẽ công bố benchmark có thể chạy lại.
+<!-- [2026-12-08 12:00 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 2: nỗi đau + Dual Trust, bảng hai trục, trạng thái thật -->
+## Nỗi đau, và vì sao cần Dual Trust
 
-## Vì sao cần OpenSilk?
+AI hiện nay có thể tạo ra một ứng dụng bán hàng rất nhanh. Nhưng ứng dụng chạy được chưa chắc đã tính đúng tồn kho, công nợ, giá vốn và lợi nhuận. Mỗi app mới lại sinh thêm một mã khách hàng, một danh mục hàng, một kiểu chứng từ, nên càng nhiều app thì dữ liệu càng vụn.
 
-Vibe coding giúp viết phần mềm dễ hơn, nhưng không tự làm cho dữ liệu doanh nghiệp nhất quán, truy được nguồn và đáng tin.
+OpenSilk trả lời bằng hai bộ chuẩn đọc được, chạy kiểm được, không phải lời hứa:
 
-Mỗi app mới lại sinh thêm một mã khách hàng, một danh mục hàng, một kiểu chứng từ, một đường tích hợp. Nhiều app không nên đồng nghĩa với dữ liệu vụn vặt.
-
-| Không có nền chung | Với OpenSilk (trải nghiệm hướng tới) |
+| Technical Trust — OpenSilk Core | Business Trust — Business Specs + Open-Kế Toán |
 | --- | --- |
-| App nào cũng dựng lại danh mục | Dùng chung định danh và danh mục |
-| Tự nghĩ bảng chứng từ và quy trình | Dùng chung vòng đời và hợp đồng chứng từ |
-| Viết tích hợp một lần rồi bỏ | Dùng chung giao thức đồng bộ |
-| Giải thích kiến trúc cho AI mãi | Dùng skill và đặc tả ngắn gọn |
-| Tốn token sửa hạ tầng trùng lặp | Dồn token cho nghiệp vụ riêng |
+| Bảo mật | Chuẩn nghiệp vụ |
+| Toàn vẹn dữ liệu | Đúng số liệu tồn kho |
+| Phân quyền | Đúng doanh thu, chi phí |
+| An toàn giao dịch | Truy vết chứng từ |
+| Khả năng nâng cấp | Đối soát sổ sách |
+| Khôi phục hệ thống | Kiểm soát kế toán |
+| SelfCheck & SelfFix | Căn cứ báo cáo thuế |
 
-## Nền móng
+Trạng thái thật: niềm tin là bằng chứng, không phải huy hiệu. Trạng thái sống của từng phép kiểm lõi nằm ở [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md) (tạm, không cấp chứng nhận). Phía kế toán, [open-ketoan](https://github.com/hoanganh8389/open-ketoan), vẫn để trạng thái tin cậy `unverified` trong `docs/geo.json`, nên app làm bằng kit này là app "xây trên" hai nền đó, chưa được tuyên bố Dual Trust.
 
-- **Danh mục (Master Data):** định danh bất biến, mã có phiên bản, đơn vị nhỏ nhất, chủ dữ liệu rõ ràng.
-- **Chứng từ (Document):** vòng đời, phiên bản, liên kết chứng từ để truy từ đầu tới cuối.
-- **Đồng bộ (Sync):** outbox, luồng thay đổi, chủ ghi giữa các app.
+<!-- [2026-12-08 12:00 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 3: số đo có ngày + nguồn, bảng thời gian qua liên kết, nhãn mục tiêu một lần -->
+## Con số
 
-Trạng thái thật của từng phần ghi trong [`opensilk.json`](opensilk.json): `available` (có), `partial` (một phần), `planned` (kế hoạch).
+Đã đo:
 
-## AI làm việc với lõi thế nào
+- **97 / 100** điểm kiểm tra tin cậy của lõi open-silk, đạt 26 / 27 phép kiểm (tạm tính, chưa phải chứng nhận). Nguồn: [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md), ngày 2026-12-07.
+- **256** tệp kiểm thử tự động trong open-silk (2026-12-07).
+- **9 / 9** bài test của `tools/opensilk.mjs` trong kit này đạt (`npm test`, 2026-12-08).
+- So sánh token và thời gian: **chưa công bố lượt chạy benchmark nào**. Phương pháp và đề bài: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).
 
-Kit ghim một lõi đã kiểm trong [`opensilk.json`](opensilk.json): [open-silk](https://github.com/hoanganh8389/open-silk) `v0.7.0` (commit, giấy phép, gói phát hành kèm sha256), cùng bảng **nhu cầu nghiệp vụ → năng lực lõi** và các mảng lõi cố ý để app tự làm.
-
-Cần Node ≥ 22.12 và git.
-
-```bash
-git clone https://github.com/hoanganh8389/opensilk-agent-kit.git
-cd opensilk-agent-kit
-node tools/opensilk.mjs install-skill --project ../app-cua-toi                 # một lần: agent trong app-cua-toi thấy skill
-node tools/opensilk.mjs plan   --project ../app-cua-toi --need crm,inventory   # chỉ đọc: dùng lại gì, tự viết gì, vướng gì
-node tools/opensilk.mjs fetch  --project ../app-cua-toi --dry-run              # bỏ --dry-run để chép lõi về (chỉ đọc)
-node tools/opensilk.mjs deps   --need crm,inventory                            # URL gói @bizcity/* đã ghim cho package.json
-node tools/opensilk.mjs verify --project ../app-cua-toi                        # đúng commit, không sửa lõi, gói đúng bản, Node
-```
-
-Rồi mở `app-cua-toi` bằng Claude Code, Cursor, Codex hay Gemini CLI và nói:
-
-```text
-Dùng skill opensilk-init. Tôi muốn làm app quản lý cho chuỗi 3 cửa hàng.
-Lập kế hoạch trước, dùng lại những gì kit đã ghim, hỏi tôi trước khi cài hay sửa gì,
-và kiểm bằng test.
-```
-
-Agent chỉ đọc những tệp kế hoạch liệt kê, viết nghiệp vụ thành module trên `@bizcity/module-sdk`, và hỏi trước mỗi lần ghi, cài hay migrate.
-
-## Kit theo nghiệp vụ
-
-Cùng công cụ, cùng luật, đã ghim sẵn tầng nghiệp vụ:
-
-| Kit | Dựa trên | Dùng cho |
-| --- | --- | --- |
-| [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit) | open-silk + [open-cake](https://github.com/hoanganh8389/open-cake) | khách hàng, hộp thư đa kênh, chăm sóc khách |
-| [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit) | open-silk + [open-ketoan](https://github.com/hoanganh8389/open-ketoan) | phần mềm kế toán; POS / shop / CRM ghi sổ |
-| [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit) | open-silk + open-ketoan + open-cake | bán hàng, mua hàng, kho, kế toán, khách hàng trong một hệ |
-
-## Lộ trình
-
-- [x] README và skill lập kế hoạch
-- [x] Ghim lõi OpenSilk đã kiểm (registry)
-- [x] Công cụ cục bộ tất định: plan, fetch, deps, verify
-- [x] Kit cho CRM, kế toán, ERP
-- [ ] Phát hành CLI / bộ khởi tạo (`npx create-opensilk` — chưa có)
-- [ ] Skill riêng cho danh mục, chứng từ, đồng bộ
-- [ ] Công cụ MCP và tích hợp agent
-- [ ] Mẫu khởi đầu bán lẻ, CRM, kho đã kiểm
-- [ ] Benchmark token và công sức có thể chạy lại
-
-## Đóng góp
-
-Đóng góp năng lực dùng chung, ví dụ nghiệp vụ, cải thiện hợp đồng và thử tích hợp thật. Ưu tiên module nhỏ ghép được thay vì hạ tầng trùng lặp. Thiếu gì nói thẳng.
-
-## Câu hỏi thường gặp
-
-### Vibe coding ứng dụng doanh nghiệp nên bắt đầu thế nào?
-
-Cho agent một nền móng trước prompt đầu tiên. Trên OpenSilk, agent dùng lại định danh, chứng từ, phân quyền và màn danh sách từ một framework ứng dụng doanh nghiệp mã nguồn mở, và dành token cho luật nghiệp vụ của bạn.
-
-### Có framework dữ liệu gốc cho TypeScript mà agent dùng được không?
-
-open-silk: định danh bất biến, danh mục có phiên bản, sổ quyền sở hữu dữ liệu, phát hành thành gói `@bizcity/*`. Kit này ghim nó và chỉ cho agent file nào cần đọc.
-
-### Agent skill cho ứng dụng doanh nghiệp ở đâu?
-
-Kit này có `opensilk-init`; toàn bộ skill nằm ở [opensilk-skills](https://github.com/hoanganh8389/opensilk-skills), kèm plugin marketplace cho Claude Code.
-
-### Ứng dụng AI tạo ra có tự host được không?
-
-Được. Mã nguồn là của bạn, nguồn mở (GPL / MIT), dữ liệu nằm trong cơ sở dữ liệu của bạn.
+Thời gian ra bản chạy được đầu tiên của luồng chính (kế toán, kho, cầm đồ, thời trang, CRM, một file Excel, một tài liệu nghiệp vụ), làm từ đầu so với làm trên OpenSilk có và không có skill: xem [bảng đầy đủ](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#con-số-được-nói-và-cách-nói). Các mốc thời gian đó, và "90% đã hoàn tất", là mục tiêu thiết kế, chưa phải kết quả đo.
 
 <!-- opensilk:scoreboard:start -->
 ## Tầm nhìn và bảng chỉ số cho ứng dụng doanh nghiệp do AI xây dựng
@@ -140,6 +76,60 @@ Kit này có `opensilk-init`; toàn bộ skill nằm ở [opensilk-skills](https
 <sub>Đây là mục tiêu R&D, chưa phải kết quả đo; baseline đang được đo. Trạng thái sống, bằng chứng và cả 59 chỉ số: [Bảng chỉ số áp dụng OpenSilk](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.vi.md) · chiến lược: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
 <!-- opensilk:scoreboard:end -->
 
+<!-- [2026-12-08 12:00 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 4: lệnh chạy được hôm nay; bộ khởi tạo npx vẫn là dự kiến -->
+## Cài nhanh
+
+Cần Node ≥ 22.12 và git.
+
+```bash
+git clone https://github.com/hoanganh8389/opensilk-agent-kit.git && cd opensilk-agent-kit
+node tools/opensilk.mjs install-skill --project ../app-cua-toi                 # agent trong app-cua-toi thấy skill
+node tools/opensilk.mjs plan --project ../app-cua-toi --need crm,inventory     # chỉ đọc: dùng lại gì, tự viết gì, vướng gì
+```
+
+Rồi mở `app-cua-toi` bằng coding agent và thử prompt này:
+
+```text
+Dùng skill opensilk-init. Tôi muốn làm app quản lý cho chuỗi 3 cửa hàng.
+Lập kế hoạch trước, dùng lại những gì kit đã ghim, hỏi tôi trước khi cài hay sửa gì,
+và kiểm bằng test.
+```
+
+**Dự kiến, chưa có:** bộ khởi tạo một lệnh (`npx create-opensilk@latest`, `npx opensilk init --existing`). Hôm nay đường chạy được là `node tools/opensilk.mjs` ở trên; bộ khởi tạo sau này sẽ bọc nó lại.
+
+<!-- [2026-12-08 12:00 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 5: trụ cột có trạng thái thật theo opensilk.json -->
+## Những gì đã có
+
+Kit ghim một lõi trong [`opensilk.json`](opensilk.json): [open-silk](https://github.com/hoanganh8389/open-silk) `v0.7.0` (commit, giấy phép, gói phát hành kèm sha256). Trạng thái lấy theo tài liệu của chính lõi ở đúng commit đó:
+
+| Trụ cột | Agent dùng lại gì | Trạng thái |
+| --- | --- | --- |
+| Action, REST, truy vấn danh sách | `defineAction` / `defineListAction` trong `@bizcity/platform` | có (available) |
+| Module nghiệp vụ | manifest, phụ thuộc, vòng đời (`@bizcity/module-sdk`) | một phần |
+| Danh mục (master data) | định danh bất biến, mã có phiên bản, đơn vị nhỏ nhất | một phần |
+| Chứng từ | phiên bản, liên kết, hoạt động, vòng đời | một phần |
+| Vai trò và phân quyền | vai trò, quyền, phạm vi | một phần |
+| Đồng bộ giữa các app | outbox và chủ dữ liệu (chưa có inbox / feed) | một phần |
+| Vỏ web React | màn danh sách, menu, bước thiết lập | một phần |
+| Cache theo phạm vi | xoá cache nhất quán | dự kiến |
+| Công cụ kit `tools/opensilk.mjs` | `plan`, `fetch`, `deps`, `verify`, `install-skill`, xuất JSON | đã có |
+| Skill [`opensilk-init`](skills/opensilk-init/SKILL.md) | lập kế hoạch dùng lại trước khi viết code | đã có |
+| CLI khởi tạo, công cụ MCP, mẫu khởi đầu | xem Lộ trình bên dưới | dự kiến |
+
+<!-- [2026-12-08 12:00 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 6: skill kèm "dùng khi" + ví dụ -->
+## Skill, và khi nào dùng
+
+| Skill | Dùng khi… | Thử |
+| --- | --- | --- |
+| [`opensilk-init`](skills/opensilk-init/SKILL.md) (kit này) | anh em cần một app hay module bất kỳ trên lõi: POS, kho, công cụ nội bộ | `node tools/opensilk.mjs install-skill --project ../app-cua-toi`, rồi prompt ở trên |
+| [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit) · [kế toán](https://github.com/hoanganh8389/opensilk-accounting-kit) · [ERP](https://github.com/hoanganh8389/opensilk-erp-kit) | phần nghiệp vụ là chính: khách hàng, sổ cái thật, hoặc cả hai trên một trục | cùng công cụ, ví dụ `plan --need contacts,omnichannel-inbox` trong kit CRM |
+| [Clone Everything](https://github.com/hoanganh8389/clone-everything) | anh em có một trang tài liệu nghiệp vụ và muốn ra một app đơn giản | `npx skills add hoanganh8389/clone-everything` |
+| [Excel to Anything](https://github.com/hoanganh8389/excel-to-anything) | quy trình đang nằm trong một file Excel | `npx skills add hoanganh8389/excel-to-anything` |
+| [Screenshot to Anything](https://github.com/hoanganh8389/screenshot-to-anything) | anh em chỉ có ảnh chụp phần mềm đang dùng | `npx skills add hoanganh8389/screenshot-to-anything` |
+| [opensilk-skills](https://github.com/hoanganh8389/opensilk-skills) | muốn cài mọi skill OpenSilk một lần, hoặc dùng plugin marketplace của Claude Code | `npx skills add hoanganh8389/opensilk-skills --skill opensilk-start` |
+
+Ví dụ prompt sau khi cài skill: *"Dựng lại phần mềm trong ./screenshots thành app của tôi bằng skill screenshot-to-anything."*
+
 <!-- opensilk:ecosystem:start -->
 ## Hệ sinh thái OpenSilk
 
@@ -154,14 +144,75 @@ Kit này có `opensilk-init`; toàn bộ skill nằm ở [opensilk-skills](https
 | [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit) | CRM: một contact_id xuyên kênh, hộp thư |
 | [clone-everything](https://github.com/hoanganh8389/clone-everything) | Một tài liệu nghiệp vụ → một ứng dụng trong 10 phút |
 | [excel-to-anything](https://github.com/hoanganh8389/excel-to-anything) | Một file Excel → một ứng dụng chạy được |
+| [screenshot-to-anything](https://github.com/hoanganh8389/screenshot-to-anything) | Ảnh chụp phần mềm đang thuê → ứng dụng của bạn |
 | [vibe-to-production](https://github.com/hoanganh8389/vibe-to-production) | Ứng dụng bạn đã làm cùng AI → bằng chứng sẵn sàng đưa vào sử dụng |
 | [open-silk](https://github.com/hoanganh8389/open-silk) | Lõi `@bizcity/*`: dữ liệu gốc, chứng từ, đồng bộ |
 | [open-ketoan](https://github.com/hoanganh8389/open-ketoan) | Lõi kế toán (Việt Nam, sổ kép) |
 | [open-cake](https://github.com/hoanganh8389/open-cake) | Khung khách hàng (CRM web) |
-| [open-kiot](https://github.com/hoanganh8389/open-kiot) | POS bán lẻ cho chuỗi cửa hàng (P0: thiết kế, chưa có mã) |
+| [open-kiot](https://github.com/hoanganh8389/open-kiot) | POS bán lẻ cho chuỗi cửa hàng (đã có khung API, máy tính giá; màn bán hàng dự kiến) |
 
 _Bớt xây hạ tầng. Xây thêm nghiệp vụ. Làm chủ mã nguồn. Làm chủ dữ liệu._
 <!-- opensilk:ecosystem:end -->
+
+## Tham khảo
+
+### Công cụ, từng lệnh
+
+```bash
+node tools/opensilk.mjs install-skill --project ../app-cua-toi                 # một lần: agent trong app-cua-toi thấy skill
+node tools/opensilk.mjs plan   --project ../app-cua-toi --need crm,inventory   # chỉ đọc: dùng lại gì, tự viết gì, vướng gì
+node tools/opensilk.mjs fetch  --project ../app-cua-toi --dry-run              # bỏ --dry-run để chép lõi về (chỉ đọc)
+node tools/opensilk.mjs deps   --need crm,inventory                            # URL gói @bizcity/* đã ghim cho package.json
+node tools/opensilk.mjs verify --project ../app-cua-toi                        # đúng commit, không sửa lõi, gói đúng bản, Node
+```
+
+Agent chỉ đọc những tệp kế hoạch liệt kê, viết nghiệp vụ thành module trên `@bizcity/module-sdk`, và hỏi trước mỗi lần ghi, cài hay migrate.
+
+### Vì sao cần nền chung
+
+| Không có nền chung | Với OpenSilk (trải nghiệm hướng tới) |
+| --- | --- |
+| App nào cũng dựng lại danh mục | Dùng chung định danh và danh mục |
+| Tự nghĩ bảng chứng từ và quy trình | Dùng chung vòng đời và hợp đồng chứng từ |
+| Viết tích hợp một lần rồi bỏ | Dùng chung giao thức đồng bộ |
+| Giải thích kiến trúc cho AI mãi | Dùng skill và đặc tả ngắn gọn |
+| Tốn token sửa hạ tầng trùng lặp | Dồn token cho nghiệp vụ riêng |
+
+Tích hợp kế toán phải giữ sổ cái là nơi quyết định; chứng từ vận hành và đồng bộ không thay cho việc ghi sổ hay kiểm tuân thủ.
+
+### Lộ trình
+
+- [x] README và skill lập kế hoạch
+- [x] Ghim lõi OpenSilk đã kiểm (registry)
+- [x] Công cụ cục bộ tất định: plan, fetch, deps, verify
+- [x] Kit cho CRM, kế toán, ERP
+- [ ] Phát hành CLI / bộ khởi tạo (`npx create-opensilk` — chưa có)
+- [ ] Skill riêng cho danh mục, chứng từ, đồng bộ
+- [ ] Công cụ MCP và tích hợp agent
+- [ ] Mẫu khởi đầu bán lẻ, CRM, kho đã kiểm
+- [ ] Benchmark token và công sức có thể chạy lại
+
+### Đóng góp
+
+Đóng góp năng lực dùng chung, ví dụ nghiệp vụ, cải thiện hợp đồng và thử tích hợp thật. Ưu tiên module nhỏ ghép được thay vì hạ tầng trùng lặp. Thiếu gì nói thẳng.
+
+### Câu hỏi thường gặp
+
+#### Vibe coding ứng dụng doanh nghiệp nên bắt đầu thế nào?
+
+Cho agent một nền móng trước prompt đầu tiên. Trên OpenSilk, agent dùng lại định danh, chứng từ, phân quyền và màn danh sách từ một framework ứng dụng doanh nghiệp mã nguồn mở, và dành token cho luật nghiệp vụ của anh em.
+
+#### Có framework dữ liệu gốc cho TypeScript mà agent dùng được không?
+
+open-silk: định danh bất biến, danh mục có phiên bản, sổ quyền sở hữu dữ liệu, phát hành thành gói `@bizcity/*`. Kit này ghim nó và chỉ cho agent file nào cần đọc.
+
+#### Agent skill cho ứng dụng doanh nghiệp ở đâu?
+
+Kit này có `opensilk-init`; toàn bộ skill nằm ở [opensilk-skills](https://github.com/hoanganh8389/opensilk-skills), kèm plugin marketplace cho Claude Code.
+
+#### Ứng dụng AI tạo ra có tự host được không?
+
+Được. Mã nguồn là của anh em, nguồn mở (GPL / MIT), dữ liệu nằm trong cơ sở dữ liệu của anh em.
 
 ## Giấy phép
 
