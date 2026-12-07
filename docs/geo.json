@@ -1,0 +1,42 @@
+{
+  "$schema": "https://github.com/hoanganh8389/opensilk-growth/blob/main/schema/geo-manifest.schema.json",
+  "schema": "opensilk_geo@1",
+  "entity_id": "opensilk-agent-kit",
+  "derived_from": null,
+  "kind": "kit",
+  "name": "OpenSilk Agent Kit",
+  "summary": {
+    "en": "Agent skills, a pinned core registry and a helper so coding agents build business apps on OpenSilk instead of rebuilding the foundation.",
+    "vi": "Skill cho agent, sổ đăng ký lõi ghim phiên bản và công cụ hỗ trợ để coding agent xây ứng dụng doanh nghiệp trên OpenSilk thay vì xây lại nền móng."
+  },
+  "domain": "business-software",
+  "intents": [
+    "build-business-apps-with-ai",
+    "agent-skills",
+    "pick-a-starter-kit"
+  ],
+  "foundations": [
+    {
+      "entity_id": "opensilk",
+      "version": null
+    }
+  ],
+  "trust": {
+    "standard": null,
+    "status": "unverified",
+    "evidence_ref": null,
+    "scope": []
+  },
+  "visibility": "public",
+  "keywords": [
+    "Start with 90% done",
+    "build business software with AI"
+  ],
+  "author": "Johnny Chu - Chu Hoàng Anh",
+  "support": {
+    "repository": "hoanganh8389/open-silk",
+    "surfaces": [
+      "readme"
+    ]
+  }
+}
