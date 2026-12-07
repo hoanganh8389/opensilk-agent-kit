@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: If you use or cite OpenSilk Agent Kit, please cite it as below.
+title: "OpenSilk Agent Kit"
+abstract: "Agent skills, a pinned core registry and a helper so coding agents build business apps on OpenSilk instead of rebuilding the foundation."
+authors:
+  - name: "Johnny Chu - Chu Hoàng Anh"
+license: MIT
+repository-code: "https://github.com/hoanganh8389/opensilk-agent-kit"
+version: "0.1.0"
+date-released: "2026-12-08"
