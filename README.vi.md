@@ -101,7 +101,7 @@ và kiểm bằng test.
 <!-- [2026-12-08 12:00 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 5: trụ cột có trạng thái thật theo opensilk.json -->
 ## Những gì đã có
 
-Kit ghim một lõi trong [`opensilk.json`](opensilk.json): [open-silk](https://github.com/hoanganh8389/open-silk) `v0.7.0` (commit, giấy phép, gói phát hành kèm sha256). Trạng thái lấy theo tài liệu của chính lõi ở đúng commit đó:
+Kit ghim một lõi trong [`opensilk.json`](opensilk.json): [open-silk](https://github.com/hoanganh8389/open-silk) `v0.8.0-beta.20` (commit, giấy phép, gói phát hành kèm sha256). Trạng thái lấy theo tài liệu của chính lõi ở đúng commit đó:
 
 | Trụ cột | Agent dùng lại gì | Trạng thái |
 | --- | --- | --- |
