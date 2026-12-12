@@ -104,7 +104,7 @@ Do not invent packages, APIs or commands. Verify the integration with tests.
 <!-- [2026-12-08 12:00 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 5: pillars with real status from opensilk.json -->
 ## What is already in place
 
-The kit pins one core in [`opensilk.json`](opensilk.json): [open-silk](https://github.com/hoanganh8389/open-silk) `v0.8.0-beta.20` (commit, license, release tarballs with sha256). Status comes from the core's own docs at that commit:
+The kit pins one core in [`opensilk.json`](opensilk.json): [open-silk](https://github.com/hoanganh8389/open-silk) `v0.8.0-beta.21` (commit, license, release tarballs with sha256). Status comes from the core's own docs at that commit:
 
 | Pillar | What your agent reuses | Status |
 | --- | --- | --- |
