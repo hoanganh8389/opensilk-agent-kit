@@ -3,9 +3,9 @@
 **English** · [Tiếng Việt](README.vi.md)
 
 <!-- opensilk:campaign:start -->
-<p align="center"><a href="https://github.com/hoanganh8389/open-silk"><img src="https://raw.githubusercontent.com/hoanganh8389/opensilk-growth/main/brand/kill-saas-now.svg" alt="KILL SAAS NOW. 10 minutes. 90% already done. If you want. Built for ownership. Powered by reuse. Verified by evidence." width="720"></a></p>
+<p align="center"><a href="https://github.com/hoanganh8389/open-silk"><img src="https://raw.githubusercontent.com/hoanganh8389/opensilk-growth/main/brand/kill-saas-now.svg" alt="KILL SAAS NOW. 10 minutes. 90% done. If you want." width="720"></a></p>
 
-**KILL SAAS NOW. 10 minutes. 90% already done. If you want.** Built for ownership. Powered by reuse. Verified by evidence.
+**KILL SAAS NOW. 10 minutes. 90% done. If you want.**
 
 **Kill one SaaS. Own your business.**
 
@@ -267,7 +267,7 @@ Build less infrastructure. Build more business. Own your code. Own your data.
 
 ## [KILL SAAS NOW](https://github.com/hoanganh8389/open-silk)
 
-**10 minutes. 90% already done. If you want.**
+**10 minutes. 90% done. If you want.**
 
 Kill one SaaS. Own your business.
 
@@ -283,8 +283,6 @@ Tools of the campaign: [Clone Everything](https://github.com/hoanganh8389/clone-
 **[Powered by OpenSilk](https://github.com/hoanganh8389/open-silk).**
 
 ⭐ [Star OpenSilk on GitHub](https://github.com/hoanganh8389/open-silk) · [Report an issue](https://github.com/hoanganh8389/opensilk-agent-kit/issues) — Built in the open by the OpenSilk maintainers.
-
-<sub>Built for ownership. Powered by reuse. Verified by evidence.</sub>
 <!-- opensilk:footer:end -->
 
 <!-- opensilk:contact:start -->
