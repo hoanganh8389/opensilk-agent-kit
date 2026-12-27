@@ -1,4 +1,4 @@
-# OpenSilk
+# Open Backend
 
 **English** · [Tiếng Việt](README.vi.md)
 
@@ -12,7 +12,7 @@
 - **Own your customers** — [Open Cake](https://github.com/hoanganh8389/open-cake).
 - **Own your sales** — [Open-Kiot](https://github.com/hoanganh8389/open-kiot) & [Open POS](https://github.com/hoanganh8389/open-pos).
 - **Own your numbers** — [Open-Kế toán](https://github.com/hoanganh8389/open-ketoan).
-- **Own your technology** — [OpenSilk](https://github.com/hoanganh8389/open-silk).
+- **Own your technology** — [Open Backend](https://github.com/hoanganh8389/open-silk).
 
 **This repo: Start With a Foundation.**
 
@@ -24,15 +24,15 @@
 >
 > **Agent Less. Build More.** Why pay AI to solve the same problem twice?
 >
-> - **Less Rebuilding:** reuse the OpenSilk foundation.
+> - **Less Rebuilding:** reuse the Open Backend foundation.
 > - **Less Rewriting:** reuse capabilities from Open BA.
 > - **Less Rediscovery:** reuse business knowledge through Silk Threads.
 >
 > **This repo — Less Rebuilding:** pinned core and a fetch / verify tool for your app.
 >
-> [Try AgentLess Skill](https://github.com/hoanganh8389/agentless-skill#quick-start) · [OpenSilk](https://github.com/hoanganh8389/open-silk) · [Open BA](https://bizcity.vn/open-library/) · [See the benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks/blob/main/BENCHMARKS.md)
+> [Try AgentLess Skill](https://github.com/hoanganh8389/agentless-skill#quick-start) · [Open Backend](https://github.com/hoanganh8389/open-silk) · [Open BA](https://bizcity.vn/open-library/) · [See the benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks/blob/main/BENCHMARKS.md)
 >
-> **OpenSilk — The open-source Neuralese framework for accumulating real-world business expertise for AI-built, accounting-connected software.** Open Neuralese, our open semantic standard for helping AI agents find and reuse business knowledge and capabilities, is a draft today. Correct books. Your own data.
+> **Open Backend — An open-source, self-hostable, experience-driven backend for developers and AI agents.** Open Neuralese, our open semantic standard for helping AI agents find and reuse business knowledge and capabilities, is a draft today. Correct books. Your own data.
 <!-- opensilk:value:end -->
 
 <!-- [2026-12-08 12:00 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 1: opening that talks to developers, no aside next to the slogan -->
@@ -40,18 +40,18 @@
 
 **Own your code. Own your data.**
 
-OpenSilk is an open-source, AI-first foundation for building business applications without reinventing the infrastructure every business needs.
+Open Backend is an open-source, AI-first foundation for building business applications without reinventing the infrastructure every business needs.
 
-You can get a coding agent to write a sales app, an inventory tool or a CRM in an afternoon. This kit gives that agent (Claude Code, Cursor, Codex, Gemini CLI) a pinned, checked map of the OpenSilk core, so it reuses identities, documents, permissions and list screens instead of regenerating them. You stay in control: the agent plans first and asks before every write, install or migration. You save time and tokens because it reads only the files the plan lists, and you package your app fast on code and data that stay yours.
+You can get a coding agent to write a sales app, an inventory tool or a CRM in an afternoon. This kit gives that agent (Claude Code, Cursor, Codex, Gemini CLI) a pinned, checked map of the Open Backend core, so it reuses identities, documents, permissions and list screens instead of regenerating them. You stay in control: the agent plans first and asks before every write, install or migration. You save time and tokens because it reads only the files the plan lists, and you package your app fast on code and data that stay yours.
 
 <!-- [2026-12-08 12:00 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 2: the pain + Dual Trust two-axis table, real status -->
 ## The pain, and why Dual Trust
 
 AI can build a sales app very fast. But an app that runs is not necessarily correct about stock, debt, cost of goods and profit. Every new app also tends to invent another customer ID, another product catalog and another document model, so more apps means more fragmented data.
 
-OpenSilk answers with two standards you can read and run, not a promise:
+Open Backend answers with two standards you can read and run, not a promise:
 
-| Technical Trust — OpenSilk Core | Business Trust — Business Specs + Open-Kế Toán |
+| Technical Trust — Open Backend Core | Business Trust — Business Specs + Open-Kế Toán |
 | --- | --- |
 | Security | Business standards |
 | Data integrity | Correct stock figures |
@@ -74,7 +74,7 @@ Measured:
 - **9 / 9** tests pass for this kit's `tools/opensilk.mjs` (`npm test`, 2026-12-08).
 - Token and time comparisons run in the open: method and tasks in [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).
 
-Time to a first working version of the main workflow (accounting, inventory, pawn shop, fashion store, CRM, an Excel file, a business document), from scratch versus on OpenSilk with and without a skill: see the [full table](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#numbers-we-may-say-and-how). Those times, and "90% done", are design targets.
+Time to a first working version of the main workflow (accounting, inventory, pawn shop, fashion store, CRM, an Excel file, a business document), from scratch versus on Open Backend with and without a skill: see the [full table](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#numbers-we-may-say-and-how). Those times, and "90% done", are design targets.
 
 <!-- opensilk:scoreboard:start -->
 ## Vision and scoreboard for AI-built business applications
@@ -97,7 +97,7 @@ Time to a first working version of the main workflow (accounting, inventory, paw
 | AP01 · Repeat adoption | ≥ 35 % | ≥ 60 % |
 | AP03 · Verified cross-app agent task rate | ≥ 90 % | ≥ 98 % |
 
-<sub>D90 and D365 targets. Live status, evidence and all 59 metrics: [OpenSilk Agent Adoption Scoreboard](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.md) · strategy: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
+<sub>D90 and D365 targets. Live status, evidence and all 59 metrics: [Open Backend Agent Adoption Scoreboard](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.md) · strategy: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
 <!-- opensilk:scoreboard:end -->
 
 <!-- [2026-12-08 12:00 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 4: commands that run today; npx initializer stays planned -->
@@ -153,12 +153,12 @@ The kit pins one core in [`opensilk.json`](opensilk.json): [open-silk](https://g
 | [Clone Everything](https://github.com/hoanganh8389/clone-everything) | you have a one-page business document and want a simple app from it | `npx skills add hoanganh8389/clone-everything` |
 | [Excel to Anything](https://github.com/hoanganh8389/excel-to-anything) | your process lives in an Excel workbook | `npx skills add hoanganh8389/excel-to-anything` |
 | [Screenshot to Anything](https://github.com/hoanganh8389/screenshot-to-anything) | all you have is screenshots of the software you use today | `npx skills add hoanganh8389/screenshot-to-anything` |
-| [opensilk-skills](https://github.com/hoanganh8389/opensilk-skills) | you want every OpenSilk skill in one install, or the Claude Code plugin marketplace | `npx skills add hoanganh8389/opensilk-skills --skill opensilk-start` |
+| [opensilk-skills](https://github.com/hoanganh8389/opensilk-skills) | you want every Open Backend skill in one install, or the Claude Code plugin marketplace | `npx skills add hoanganh8389/opensilk-skills --skill opensilk-start` |
 
 Sample prompt once a skill is installed: *"Rebuild the software in ./screenshots as my own app with the screenshot-to-anything skill."*
 
 <!-- opensilk:ecosystem:start -->
-## OpenSilk ecosystem
+## Open Backend ecosystem
 
 | Repo | Role | Reduces |
 | --- | --- | --- |
@@ -177,7 +177,7 @@ Sample prompt once a skill is installed: *"Rebuild the software in ./screenshots
 | [screenshot-to-anything](https://github.com/hoanganh8389/screenshot-to-anything) | Screenshots of rented software → your own app | Less Rebuilding |
 | [html-to-anything](https://github.com/hoanganh8389/html-to-anything) | A Claude artifact link → a web page that remembers and shares | Less Rewriting |
 | [vibe-to-production](https://github.com/hoanganh8389/vibe-to-production) | The app you built with AI → evidence it is ready for production | Less Rebuilding |
-| [agentless-skill](https://github.com/hoanganh8389/agentless-skill) | Decision skill: the simplest safe route first, OpenSilk only when needed (experimental) | — |
+| [agentless-skill](https://github.com/hoanganh8389/agentless-skill) | Decision skill: the simplest safe route first, Open Backend only when needed (experimental) | — |
 | [open-silk](https://github.com/hoanganh8389/open-silk) | Foundation for accounting-connected business software, the part you do not rebuild (`@bizcity/*`) | Less Rebuilding |
 | [open-ketoan](https://github.com/hoanganh8389/open-ketoan) | Accounting engine (Vietnam, double-entry ledger) | Less Rediscovery |
 | [open-cake](https://github.com/hoanganh8389/open-cake) | Customer framework (web CRM) | Less Rediscovery |
@@ -205,7 +205,7 @@ The agent reads only the files the plan lists from the vendored core, builds you
 
 ### Why a shared foundation
 
-| Without a shared foundation | With OpenSilk (target experience) |
+| Without a shared foundation | With Open Backend (target experience) |
 | --- | --- |
 | Rebuild master data in every app | Reuse common identities and catalogs |
 | Invent document tables and workflows | Reuse document lifecycle and contracts |
@@ -217,12 +217,12 @@ Build what your business needs: POS, retail chains, CRM, inventory, procurement,
 
 ### Less AI waste, more business value
 
-OpenSilk targets token savings through reuse of tested code, compact versioned contracts, selective context loading, deterministic scaffolding and verification tools. We will publish reproducible benchmarks comparing equivalent applications built from scratch and with OpenSilk: input/output tokens, retries, time, cost and acceptance-test pass rates, with equivalent requirements, models and quality gates.
+Open Backend targets token savings through reuse of tested code, compact versioned contracts, selective context loading, deterministic scaffolding and verification tools. We will publish reproducible benchmarks comparing equivalent applications built from scratch and with Open Backend: input/output tokens, retries, time, cost and acceptance-test pass rates, with equivalent requirements, models and quality gates.
 
 ### Roadmap
 
 - [x] Initial README and agent planning skill
-- [x] Link verified OpenSilk core repository and contracts (pinned registry)
+- [x] Link verified Open Backend core repository and contracts (pinned registry)
 - [x] Deterministic local helper: plan, fetch, deps, verify
 - [x] Business kits for CRM, accounting and ERP (pinned sources, same tool)
 - [ ] Publish the CLI / initializer
@@ -240,7 +240,7 @@ Build reusable capabilities, contribute business-domain examples, improve contra
 
 #### What is the best way to start vibe coding business applications?
 
-Give the agent a foundation before the first prompt. Vibe coding business applications on OpenSilk means the agent reuses identities, documents, permissions and list screens from an open source business application framework, and spends its tokens on your rules.
+Give the agent a foundation before the first prompt. Vibe coding business applications on Open Backend means the agent reuses identities, documents, permissions and list screens from an open source business application framework, and spends its tokens on your rules.
 
 #### Is there a master data framework for TypeScript that agents can use?
 
@@ -262,7 +262,7 @@ The sources it pins have their own licenses: open-silk is GPL-2.0-or-later. An a
 
 ---
 
-**Don't make developers learn OpenSilk first. Make their AI agents know how to use OpenSilk.**
+**Don't make developers learn Open Backend first. Make their AI agents know how to use Open Backend.**
 
 Build less infrastructure. Build more business. Own your code. Own your data.
 
@@ -278,15 +278,15 @@ Kill one SaaS. Own your business.
 - **Own your customers** — [Open Cake](https://github.com/hoanganh8389/open-cake).
 - **Own your sales** — [Open-Kiot](https://github.com/hoanganh8389/open-kiot) & [Open POS](https://github.com/hoanganh8389/open-pos).
 - **Own your numbers** — [Open-Kế toán](https://github.com/hoanganh8389/open-ketoan).
-- **Own your technology** — [OpenSilk](https://github.com/hoanganh8389/open-silk).
+- **Own your technology** — [Open Backend](https://github.com/hoanganh8389/open-silk).
 
 Start with 90% done. Aim for up to 90% fewer AI tokens.
 
 Tools of the campaign: [Clone Everything](https://github.com/hoanganh8389/clone-everything) · [Excel to Anything](https://github.com/hoanganh8389/excel-to-anything) · [Screenshot to Anything](https://github.com/hoanganh8389/screenshot-to-anything) · [HTML to Anything](https://github.com/hoanganh8389/html-to-anything) · [AgentLess](https://github.com/hoanganh8389/agentless-skill).
 
-**[Powered by OpenSilk](https://github.com/hoanganh8389/open-silk).**
+**[Powered by Open Backend](https://github.com/hoanganh8389/open-silk).**
 
-⭐ [Star OpenSilk on GitHub](https://github.com/hoanganh8389/open-silk) · [Report an issue](https://github.com/hoanganh8389/opensilk-agent-kit/issues) — Built in the open by the OpenSilk maintainers.
+⭐ [Star Open Backend on GitHub](https://github.com/hoanganh8389/open-silk) · [Report an issue](https://github.com/hoanganh8389/opensilk-agent-kit/issues) — Built in the open by the Open Backend maintainers.
 <!-- opensilk:footer:end -->
 
 <!-- opensilk:contact:start -->
