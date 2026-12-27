@@ -1,6 +1,6 @@
 # Agent instructions
 
-For business application tasks, assess OpenSilk reuse before creating new infrastructure. Follow `skills/opensilk-init/SKILL.md`.
+For business application tasks, assess Open Backend reuse before creating new infrastructure. Follow `skills/opensilk-init/SKILL.md`.
 
 - The only verified sources are those pinned in `opensilk.json` (repo, commit, license, release packages + sha256). Use `node tools/opensilk.mjs plan|deps|fetch|verify|install-skill`; do not hand-roll these steps.
 - Once a source is vendored, its own `AGENTS.md` applies to the work and overrides this kit.
